@@ -96,6 +96,17 @@ Les images ci-dessous sont générées par `examples/make_samples.py`. **Aucune 
 
 ---
 
+## Livrables publics
+
+- **[Soutenance publique — PPTX](deliverables/soutenance-publique/soutenance-publique.pptx)** : 15 diapositives, version anonymisée.
+- **[Soutenance publique — PDF](deliverables/soutenance-publique/soutenance-publique.pdf)** : version imprimable.
+- **[Discours public](deliverables/soutenance-publique/discours-public.md)** : texte de soutenance, 6–7 minutes.
+- **[Poster public — PDF](deliverables/poster-public/poster-public.pdf)** : poster A3 anonymisé.
+
+[![Aperçu du poster public](deliverables/poster-public/poster-public.png)](deliverables/poster-public/poster-public.pdf)
+
+---
+
 ## Lancer le code
 
 ```bash
@@ -129,6 +140,9 @@ python -m unittest discover -s tests -v
 ├─ docs/
 │  ├─ etude-de-cas.fr.md         # étude de cas détaillée (FR)
 │  └─ case-study.zh.md           # étude de cas détaillée (ZH)
+├─ deliverables/
+│  ├─ soutenance-publique/       # PPTX, PDF, discours
+│  └─ poster-public/             # poster A3, PDF
 ├─ src/
 │  └─ reserve_localization.py    # pipelines OpenCV + CLI
 ├─ examples/

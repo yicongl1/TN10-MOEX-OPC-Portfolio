@@ -1,0 +1,432 @@
+{
+  "theme": "consulting",
+  "source": "Version publique anonymisée · aucune donnée client · TN10 2026",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "STAGE DE FIN D'ÉTUDES · 2025–2026",
+      "brand": "TN10",
+      "title": "Suivi des réserves et localisation assistée",
+      "subtitle": "Comment rendre les réserves répétitives actionnables en phase OPR",
+      "footer": "MOEX/OPC · OPR · OpenCV · Assistance"
+    },
+    {
+      "type": "catalog",
+      "title": "Trois questions structurent ce retour d'expérience",
+      "blocks": [
+        {
+          "kind": "agenda",
+          "items": [
+            {
+              "num": "01",
+              "title": "Le problème : localiser pour pouvoir contrôler",
+              "note": "Réserve, OPR, réserve générale"
+            },
+            {
+              "num": "02",
+              "title": "La démarche : structurer et outiller le suivi",
+              "note": "Terrain, outil mobile, rituels"
+            },
+            {
+              "num": "03",
+              "title": "L'expérimentation : tester la vision par ordinateur",
+              "note": "OpenCV, plénum, limites"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "Le problème : localiser pour pouvoir contrôler",
+      "subtitle": "Réserve, OPR, réserve générale"
+    },
+    {
+      "type": "content",
+      "title": "Six mois, trois chantiers, un même point de friction",
+      "chapter": "01  LE PROBLÈME",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Le volume de réserves augmente en OPR, alors que les équipes disposent de moins de temps pour les contrôler."
+        },
+        {
+          "kind": "stats",
+          "items": [
+            {
+              "value": "6",
+              "label": "mois de terrain",
+              "note": "De septembre 2025 à février 2026, en MOEX/OPC."
+            },
+            {
+              "value": "3",
+              "label": "opérations suivies",
+              "note": "Neuf, réhabilitation urbaine et IGH occupé."
+            },
+            {
+              "value": "6",
+              "label": "niveaux étudiés",
+              "note": "Plateaux de bureaux répétitifs, cas principal."
+            },
+            {
+              "value": "2",
+              "label": "pipelines testés",
+              "note": "Annotation rouge et ouverture de plénum."
+            }
+          ]
+        },
+        {
+          "kind": "insight",
+          "kicker": "SO WHAT",
+          "text": "Le sujet n'est pas de saisir plus vite, mais de rendre chaque point vérifiable."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "La réserve générale accélère la saisie mais fragilise le contrôle",
+      "chapter": "01  LE PROBLÈME",
+      "blocks": [
+        {
+          "kind": "compare",
+          "left": {
+            "kicker": "RÉSERVE CLASSIQUE",
+            "title": "Une fiche par point",
+            "items": [
+              "Chaque défaut est rattaché à une zone et à un plan précis.",
+              "L'entreprise sait exactement ce qu'elle doit reprendre.",
+              "La MOE peut vérifier l'exhaustivité point par point.",
+              "Le volume de fiches est plus élevé, mais la preuve est directe."
+            ]
+          },
+          "right": {
+            "kicker": "RÉSERVE GÉNÉRALE",
+            "title": "Une fiche pour plusieurs occurrences",
+            "items": [
+              "La saisie est plus rapide et le nombre de fiches diminue.",
+              "La localisation individuelle disparaît souvent de la fiche.",
+              "L'entreprise peut traiter une partie seulement des occurrences.",
+              "La MOE doit reconstruire le périmètre avant de contrôler."
+            ]
+          }
+        },
+        {
+          "kind": "insight",
+          "kicker": "SO WHAT",
+          "text": "On déplace la charge de la saisie vers la vérification et les relances."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "La démarche : structurer et outiller le suivi",
+      "subtitle": "Terrain, outil mobile, rituels"
+    },
+    {
+      "type": "content",
+      "title": "Une réserve utile garde sa localisation à chaque étape",
+      "chapter": "02  LA DÉMARCHE",
+      "blocks": [
+        {
+          "kind": "pipeline",
+          "items": [
+            {
+              "kicker": "ÉTAPE 01",
+              "title": "Constat terrain",
+              "body": "Photo, niveau, zone et repère visuel sont capturés au moment du constat.",
+              "metric": "Source"
+            },
+            {
+              "kicker": "ÉTAPE 02",
+              "title": "Réserve structurée",
+              "body": "Lot, entreprise, description, délai et preuve sont renseignés dans une fiche.",
+              "metric": "Quatre champs"
+            },
+            {
+              "kicker": "ÉTAPE 03",
+              "title": "Reprise",
+              "body": "L'entreprise reçoit une demande localisée et peut organiser son intervention.",
+              "metric": "Action"
+            },
+            {
+              "kicker": "ÉTAPE 04",
+              "title": "Contrôle",
+              "body": "La MOE vérifie la conformité sur le point exact, pas sur une zone floue.",
+              "metric": "Preuve"
+            },
+            {
+              "kicker": "ÉTAPE 05",
+              "title": "Levée",
+              "body": "La réserve est close après validation, avec un historique traçable.",
+              "metric": "Statut"
+            }
+          ]
+        },
+        {
+          "kind": "insight",
+          "kicker": "SO WHAT",
+          "text": "La localisation est le fil conducteur : si elle casse à une étape, tout le reste se dégrade."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "L'outil mobile structure la donnée à trois niveaux",
+      "chapter": "02  LA DÉMARCHE",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Un outil ne pilote pas à la place de l'équipe : il rend la donnée assez stable pour être partagée."
+        },
+        {
+          "kind": "layers",
+          "items": [
+            {
+              "kicker": "CONFIGURATION",
+              "title": "Cadre du projet",
+              "modules": [
+                {
+                  "title": "Sessions",
+                  "body": "Suivi de chantier, OPR et réception séparés."
+                },
+                {
+                  "title": "Plans",
+                  "body": "Découpage par niveau et par zone."
+                },
+                {
+                  "title": "Lots",
+                  "body": "Entreprises et responsabilités rattachés."
+                }
+              ]
+            },
+            {
+              "kicker": "UTILISATION",
+              "title": "Production terrain",
+              "modules": [
+                {
+                  "title": "Saisie",
+                  "body": "Observation créée au moment du constat."
+                },
+                {
+                  "title": "Statuts",
+                  "body": "À lever, levé entreprise, levé MOE."
+                },
+                {
+                  "title": "Filtres",
+                  "body": "Recherche par lot, zone ou entreprise."
+                }
+              ]
+            },
+            {
+              "kicker": "PILOTAGE",
+              "title": "Lecture et décision",
+              "tone": "muted",
+              "modules": [
+                {
+                  "title": "Statistiques",
+                  "body": "Volume par plan, statut et entreprise."
+                },
+                {
+                  "title": "Relances",
+                  "body": "Actions ciblées sur les points ouverts."
+                },
+                {
+                  "title": "Preuves",
+                  "body": "Photos et historique pour la validation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Le pilotage OPR se lit par zone, lot et statut",
+      "chapter": "02  LA DÉMARCHE",
+      "blocks": [
+        {
+          "kind": "split",
+          "left": {
+            "kicker": "LECTURE OPÉRATIONNELLE",
+            "title": "Trois axes\npour décider",
+            "body": "La zone dit où agir, le lot dit qui relancer, le statut dit ce qui est réellement validé."
+          },
+          "right": {
+            "kind": "panel",
+            "kicker": "QUESTIONS DE PILOTAGE",
+            "items": [
+              "Quelle zone concentre les points encore ouverts ?",
+              "Quel lot déclare des reprises sans validation MOE ?",
+              "Quelles séries peuvent être traitées en une seule visite ?",
+              "Où faut-il renforcer le contrôle avant réception ?",
+              "Quels points sont contestés après reprise ?",
+              "Quel volume reste ouvert à J-7 ?"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "03",
+      "title": "L'expérimentation : tester la vision par ordinateur",
+      "subtitle": "OpenCV, plénum, limites"
+    },
+    {
+      "type": "content",
+      "title": "Le cas simple valide la chaîne de localisation",
+      "chapter": "03  L'EXPÉRIMENTATION",
+      "blocks": [
+        {
+          "kind": "steps",
+          "items": [
+            {
+              "num": "01",
+              "title": "Annotation",
+              "body": "Un cerclage rouge sert de proxy pour délimiter la zone."
+            },
+            {
+              "num": "02",
+              "title": "Masque HSV",
+              "body": "Deux plages de rouge sont combinées puis nettoyées."
+            },
+            {
+              "num": "03",
+              "title": "Contours",
+              "body": "Les composantes utiles sont extraites et filtrées par aire."
+            },
+            {
+              "num": "04",
+              "title": "Boîte",
+              "body": "Le contour principal devient une zone candidate exploitable."
+            }
+          ]
+        },
+        {
+          "kind": "insight",
+          "kicker": "SO WHAT",
+          "text": "Cette brique est méthodologique : elle ne détecte pas encore le défaut lui-même."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Le cas plénum révèle la limite des règles fixes",
+      "chapter": "03  L'EXPÉRIMENTATION",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Sans annotation, la variabilité des photos de chantier fait chuter la robustesse du pipeline."
+        },
+        {
+          "kind": "rows",
+          "items": [
+            {
+              "tag": "Structure",
+              "text": "Blackhat et Canny renforcent les joints et les arêtes du plafond."
+            },
+            {
+              "tag": "Trame",
+              "text": "HoughLinesP reconstruit les lignes horizontales et verticales."
+            },
+            {
+              "tag": "Cellules",
+              "text": "Chaque cellule est évaluée par intensité, variance et texture."
+            },
+            {
+              "tag": "Candidats",
+              "text": "Les fentes sombres sont filtrées par aire, ratio et contraste."
+            },
+            {
+              "tag": "Limite",
+              "text": "Ombres, gaines et câbles produisent des détections fragmentées."
+            }
+          ]
+        },
+        {
+          "kind": "insight",
+          "kicker": "SO WHAT",
+          "text": "La réserve est une notion métier, pas un simple contraste sombre."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Le prototype propose des zones, pas des décisions",
+      "chapter": "03  L'EXPÉRIMENTATION",
+      "blocks": [
+        {
+          "kind": "compare",
+          "left": {
+            "kicker": "CE QU'IL FAIT",
+            "title": "Assister la localisation",
+            "items": [
+              "Il transforme une image en masque, contour ou cellule.",
+              "Il propose une zone que l'opérateur peut vérifier.",
+              "Il rend la chaîne de traitement reproductible.",
+              "Il montre où un modèle supervisé apporterait de la valeur."
+            ]
+          },
+          "right": {
+            "kicker": "CE QU'IL NE FAIT PAS",
+            "title": "Décider à la place de la MOE",
+            "items": [
+              "Il ne dispose pas d'un dataset annoté représentatif.",
+              "Il ne distingue pas un défaut contractuel d'une simple ombre.",
+              "Il ne mesure pas encore précision et rappel.",
+              "Il ne peut pas attribuer une responsabilité à une entreprise."
+            ]
+          }
+        },
+        {
+          "kind": "insight",
+          "kicker": "SO WHAT",
+          "text": "La validation humaine n'est pas une précaution : c'est une condition contractuelle."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "La suite est une assistance supervisée, pas une automatisation",
+      "chapter": "03  L'EXPÉRIMENTATION",
+      "blocks": [
+        {
+          "kind": "points",
+          "items": [
+            {
+              "title": "Collecter",
+              "body": "Associer chaque photo à un lot, un statut et une annotation."
+            },
+            {
+              "title": "Standardiser",
+              "body": "Définir une typologie de défauts par famille de lots."
+            },
+            {
+              "title": "Entraîner",
+              "body": "Tester un détecteur sur un jeu de validation indépendant."
+            },
+            {
+              "title": "Intégrer",
+              "body": "Pré-remplir une fiche, sans jamais valider à la place de la MOE."
+            },
+            {
+              "title": "Mesurer",
+              "body": "Suivre les levées validées, pas seulement les reprises déclarées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "close",
+      "kicker": "CONCLUSION",
+      "brand": "TN10",
+      "title": "La localisation reste la condition de l'efficacité",
+      "subtitle": "Le numérique aide à structurer ; il ne remplace ni le terrain ni la responsabilité.",
+      "footer": "MOEX/OPC · OPR · OpenCV · Assistance"
+    }
+  ]
+}

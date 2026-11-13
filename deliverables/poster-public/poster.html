@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Poster TN10 — Suivi des réserves et localisation assistée</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --ink: #172033;
+    --muted: #64748b;
+    --line: #dbe4ef;
+    --paper: #f8fafc;
+    --blue: #0ea5e9;
+    --violet: #8b5cf6;
+    --green: #10b981;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page { size: A3 portrait; margin: 0; }
+  .poster {
+    width: 297mm;
+    height: 420mm;
+    background: var(--paper);
+    display: grid;
+    grid-template-rows: 94mm 1fr 17mm;
+    overflow: hidden;
+  }
+  .hero {
+    position: relative;
+    background: var(--navy);
+    color: #fff;
+    padding: 14mm 16mm 10mm;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -38mm;
+    top: -42mm;
+    width: 180mm;
+    height: 180mm;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22mm rgba(255,255,255,.025), 0 0 0 44mm rgba(255,255,255,.02);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #b9c6db;
+    position: relative;
+    z-index: 2;
+  }
+  .badge {
+    color: #d9f1ff;
+    border: 1px solid rgba(56,189,248,.45);
+    background: rgba(14,165,233,.12);
+    padding: 2.2mm 3.4mm;
+    border-radius: 8mm;
+    letter-spacing: .08em;
+  }
+  h1 {
+    position: relative;
+    z-index: 2;
+    margin: 8mm 0 4mm;
+    font-size: 34pt;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  h1 span { color: #38bdf8; }
+  .subtitle {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    max-width: 190mm;
+    color: #d8e2f0;
+    font-size: 13pt;
+    line-height: 1.35;
+  }
+  .hero-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 6mm;
+    flex-wrap: wrap;
+    margin-top: 7mm;
+    font-size: 9pt;
+    color: #9fb0c8;
+  }
+  .hero-meta b { color: #fff; font-weight: 600; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.06fr;
+    gap: 7mm;
+    padding: 9mm 12mm 8mm;
+    min-height: 0;
+  }
+  .col { display: flex; flex-direction: column; gap: 4.4mm; min-width: 0; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 3.5mm;
+    padding-bottom: 2.6mm;
+    border-bottom: 0.7mm solid var(--line);
+  }
+  .num {
+    font-size: 23pt;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: -.04em;
+  }
+  .col:nth-child(2) .num { color: var(--violet); }
+  .col:nth-child(3) .num { color: var(--green); }
+  h2 { margin: 0; font-size: 17pt; letter-spacing: -.02em; line-height: 1.1; }
+  .lead {
+    margin: 0;
+    font-size: 10.2pt;
+    line-height: 1.38;
+    color: #334155;
+    font-weight: 600;
+  }
+  .card {
+    background: #fff;
+    border: 0.35mm solid var(--line);
+    border-radius: 2.6mm;
+    padding: 4mm;
+  }
+  .card h3 { margin: 0 0 2mm; font-size: 10pt; line-height: 1.2; }
+  .card p { margin: 0; font-size: 8.5pt; line-height: 1.38; color: #526176; }
+  .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .q {
+    background: #fff;
+    border: 0.35mm solid var(--line);
+    border-radius: 2.2mm;
+    padding: 3mm;
+  }
+  .q .tag { font-size: 7.4pt; text-transform: uppercase; letter-spacing: .09em; color: var(--blue); font-weight: 700; }
+  .q .q-title { font-size: 9.5pt; font-weight: 700; margin-top: 1mm; }
+  .q .q-body { font-size: 7.9pt; color: #64748b; line-height: 1.35; margin-top: 1mm; }
+  .paradox { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .paradox .card { padding: 3.2mm; }
+  .paradox .bad { border-color: #fecdd3; background: #fff7f8; }
+  .paradox .good { border-color: #bbf7d0; background: #f6fffa; }
+  .paradox h3 { font-size: 9pt; }
+  .paradox p { font-size: 8pt; }
+  .callout {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 2.6mm;
+    padding: 3.4mm 4mm;
+    font-size: 9.2pt;
+    line-height: 1.38;
+    font-weight: 600;
+  }
+  .callout span { color: #38bdf8; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; }
+  .stat { background: #fff; border: .35mm solid var(--line); border-radius: 2.2mm; padding: 3mm; text-align: center; }
+  .stat b { display: block; font-size: 19pt; line-height: 1; color: var(--blue); letter-spacing: -.03em; }
+  .stat span { display: block; margin-top: 1.2mm; font-size: 7.4pt; color: #64748b; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .tight-list { margin: 0; padding-left: 3.6mm; }
+  .tight-list li { font-size: 8pt; line-height: 1.38; color: #526176; margin-bottom: 1.1mm; }
+  .timeline { display: flex; flex-direction: column; gap: 2.4mm; }
+  .step { display: grid; grid-template-columns: 8mm 1fr; gap: 2.8mm; align-items: start; }
+  .step .dot {
+    width: 7mm; height: 7mm; border-radius: 50%;
+    display: grid; place-items: center; font-size: 8pt; font-weight: 700; color: #fff;
+    background: var(--violet);
+  }
+  .step:nth-child(2) .dot { background: var(--blue); }
+  .step:nth-child(3) .dot { background: var(--green); }
+  .step:nth-child(4) .dot { background: var(--amber); }
+  .step:nth-child(5) .dot { background: #64748b; }
+  .step h4 { margin: 0 0 .8mm; font-size: 9.4pt; }
+  .step p { margin: 0; font-size: 8.2pt; line-height: 1.34; color: #5b6b80; }
+  .layers { display: flex; flex-direction: column; gap: 2mm; }
+  .layer { border-radius: 2.2mm; padding: 2.8mm 3mm; color: #fff; font-size: 8.2pt; line-height: 1.3; }
+  .layer b { display: block; font-size: 8.8pt; margin-bottom: .6mm; }
+  .layer.one { background: var(--violet); }
+  .layer.two { background: var(--blue); }
+  .layer.three { background: #e8eef6; color: #1e293b; border: .35mm solid var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip {
+    font-size: 7.8pt; padding: 1.6mm 2.6mm; border-radius: 5mm;
+    background: #e9f7fe; color: #0369a1; border: .3mm solid #bae6fd; font-weight: 600;
+  }
+  .case { background: #fff; border: .35mm solid var(--line); border-radius: 2.6mm; overflow: hidden; }
+  .case img { display: block; width: 100%; height: 47mm; object-fit: cover; border-bottom: .3mm solid var(--line); }
+  .case .case-body { padding: 3.2mm 3.6mm 3.6mm; }
+  .case h3 { margin: 0 0 1.2mm; font-size: 10pt; }
+  .case p { margin: 0; font-size: 8pt; line-height: 1.35; color: #5b6b80; }
+  .case .note {
+    margin-top: 2mm; font-size: 7.4pt; color: #9a3412;
+    background: #fff7ed; border-left: 1.2mm solid var(--amber);
+    padding: 1.6mm 2.2mm; line-height: 1.3;
+  }
+  .compare-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
+  .compare-mini .card { padding: 3mm; }
+  .compare-mini h3 { font-size: 8.6pt; margin-bottom: 1mm; }
+  .compare-mini ul { margin: 0; padding-left: 3.5mm; }
+  .compare-mini li { font-size: 7.6pt; line-height: 1.32; color: #5b6b80; margin-bottom: .9mm; }
+  .conclusion { background: var(--navy); color: #fff; border-radius: 2.6mm; padding: 4.2mm 4.4mm; }
+  .conclusion .kicker { font-size: 7.3pt; letter-spacing: .13em; color: #38bdf8; text-transform: uppercase; font-weight: 700; }
+  .conclusion p { margin: 1.8mm 0 0; font-size: 10.4pt; line-height: 1.34; font-weight: 600; }
+  footer {
+    background: var(--navy); color: #9fb0c8; padding: 0 16mm;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 7.8pt; letter-spacing: .03em;
+  }
+  footer b { color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="hero">
+    <div class="hero-top">
+      <span>TN10 · Stage de fin d'études · 2025–2026</span>
+      <span class="badge">Version publique anonymisée</span>
+    </div>
+    <h1>Suivi des réserves<br><span>et localisation assistée</span></h1>
+    <p class="subtitle">Comment rendre les réserves répétitives actionnables en phase OPR, sans perdre la localisation qui permet de les contrôler.</p>
+    <div class="hero-meta">
+      <span><b>Yicong LI</b> · UTC Génie Urbain</span>
+      <span><b>ARTXBAT</b> · MOEX / OPC</span>
+      <span><b>OpenCV</b> · Python</span>
+      <span><b>Données</b> · anonymisées</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="col">
+      <div class="section-head"><span class="num">01</span><h2>Le problème</h2></div>
+      <p class="lead">En OPR, le volume de réserves augmente fortement. Sur des plateaux répétitifs, la localisation précise devient le point de friction.</p>
+
+      <div class="questions">
+        <div class="q"><div class="tag">Où</div><div class="q-title">Localiser</div><div class="q-body">Niveau, zone, plan, point de repère.</div></div>
+        <div class="q"><div class="tag">Quoi</div><div class="q-title">Décrire</div><div class="q-body">Un défaut technique, pas une impression.</div></div>
+        <div class="q"><div class="tag">Qui</div><div class="q-title">Attribuer</div><div class="q-body">Le lot et l'entreprise responsable.</div></div>
+        <div class="q"><div class="tag">Quand</div><div class="q-title">Échéancer</div><div class="q-body">Une date butoir et une preuve de reprise.</div></div>
+      </div>
+
+      <div class="paradox">
+        <div class="card good"><h3>Réserve classique</h3><p>Une fiche par point. La localisation est explicite, la vérification est directe.</p></div>
+        <div class="card bad"><h3>Réserve générale</h3><p>Une fiche pour plusieurs occurrences. La saisie est rapide, mais le périmètre devient flou.</p></div>
+      </div>
+
+      <div class="callout">Le paradoxe : on simplifie la <span>saisie</span>, mais on complexifie le <span>contrôle</span>.</div>
+
+      <div class="card"><h3>Ce que le terrain a montré</h3><p>Une réserve mal localisée génère des oublis, des doublons et des allers-retours. La MOE doit reconstruire le périmètre avant de pouvoir vérifier.</p></div>
+
+      <div class="stats">
+        <div class="stat"><b>6</b><span>mois</span></div>
+        <div class="stat"><b>3</b><span>chantiers</span></div>
+        <div class="stat"><b>6</b><span>niveaux</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Mon rôle sur le terrain</h3>
+        <ul class="tight-list">
+          <li>Réunions, constats, photos et suivi d'avancement.</li>
+          <li>Accès, badges, logistique et coordination des lots.</li>
+          <li>Structuration des réserves et mise à jour des statuts.</li>
+          <li>Participation au déploiement de l'outil mobile.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Trois enseignements</h3>
+        <ul class="tight-list">
+          <li>La localisation est une condition de contrôle, pas un détail de saisie.</li>
+          <li>L'outil ne vaut que par la structure de données qu'il impose.</li>
+          <li>L'automatisation doit rester une assistance validée.</li>
+        </ul>
+      </div>
+
+      <div class="chips">
+        <span class="chip">MOEX / OPC</span>
+        <span class="chip">OPR</span>
+        <span class="chip">Qualité</span>
+        <span class="chip">Coordination</span>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="section-head"><span class="num">02</span><h2>La démarche</h2></div>
+      <p class="lead">Structurer la donnée pour que chaque réserve puisse traverser le processus sans perdre son point d'ancrage.</p>
+
+      <div class="timeline">
+        <div class="step"><div class="dot">1</div><div><h4>Constat terrain</h4><p>Photo, niveau, zone et repère visuel capturés au moment du constat.</p></div></div>
+        <div class="step"><div class="dot">2</div><div><h4>Réserve structurée</h4><p>Lot, entreprise, description, délai et preuve renseignés dans une fiche.</p></div></div>
+        <div class="step"><div class="dot">3</div><div><h4>Reprise</h4><p>L'entreprise reçoit une demande localisée et organise son intervention.</p></div></div>
+        <div class="step"><div class="dot">4</div><div><h4>Contrôle</h4><p>La MOE vérifie la conformité sur le point exact, pas sur une zone floue.</p></div></div>
+        <div class="step"><div class="dot">5</div><div><h4>Levée</h4><p>La réserve est close après validation, avec un historique traçable.</p></div></div>
+      </div>
+
+      <div class="card">
+        <h3>L'outil mobile en trois niveaux</h3>
+        <div class="layers">
+          <div class="layer one"><b>Configuration</b>Sessions · plans par zone · lots et entreprises</div>
+          <div class="layer two"><b>Utilisation terrain</b>Saisie au constat · statuts · filtres</div>
+          <div class="layer three"><b>Pilotage</b>Statistiques · relances · preuves</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Le pilotage OPR se lit sur trois axes</h3>
+        <div class="chips">
+          <span class="chip">Zone : où agir</span>
+          <span class="chip">Lot : qui relancer</span>
+          <span class="chip">Statut : ce qui est validé</span>
+        </div>
+        <p style="margin-top:2.2mm">Le nombre de réserves ne dit rien sans distinguer « levé entreprise » et « levé MOE ».</p>
+      </div>
+
+      <div class="card"><h3>Déploiement de l'outil</h3><p>Comptes utilisateurs, plans nettoyés et découpés par zone, workflow de validation à trois niveaux, sessions de suivi et formation des entreprises.</p></div>
+
+      <div class="card"><h3>Ce que l'outil change</h3><p>La saisie se fait sur place, la donnée devient partageable et les statuts rendent les levées vérifiables. L'outil ne pilote pas à la place de l'équipe.</p></div>
+
+      <div class="chips">
+        <span class="chip">Saisie mobile</span>
+        <span class="chip">Plans</span>
+        <span class="chip">Statuts</span>
+        <span class="chip">Statistiques</span>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="section-head"><span class="num">03</span><h2>L'expérimentation</h2></div>
+      <p class="lead">Deux pipelines OpenCV pour tester si une photo peut devenir une information de localisation.</p>
+
+      <div class="case">
+        <img src="../../examples/output/rosace_detected.png" alt="Démonstration synthétique : annotation rouge détectée">
+        <div class="case-body">
+          <h3>Cas A — annotation rouge</h3>
+          <p>HSV → masque → morphologie → contours → boîte englobante. La localisation est stable quand le signal est fort.</p>
+          <div class="note">Le pipeline détecte l'annotation, pas le défaut lui-même. C'est une brique méthodologique.</div>
+        </div>
+      </div>
+
+      <div class="case">
+        <img src="../../examples/output/plenum_detected.png" alt="Démonstration synthétique : ouverture de plénum détectée">
+        <div class="case-body">
+          <h3>Cas B — ouverture de plénum</h3>
+          <p>Blackhat → Canny → Hough → trame → cellules → fentes sombres. Des candidats émergent, mais restent fragmentés.</p>
+          <div class="note">Ombres, gaines et câbles produisent des faux positifs. La réserve est une notion métier, pas un simple contraste.</div>
+        </div>
+      </div>
+
+      <div class="compare-mini">
+        <div class="card"><h3>Ce qu'il fait</h3><ul><li>Transforme l'image en zone candidate.</li><li>Rend la chaîne reproductible.</li><li>Prépare une assistance à la saisie.</li></ul></div>
+        <div class="card"><h3>Ce qu'il ne fait pas</h3><ul><li>Décider à la place de la MOE.</li><li>Distinguer un défaut d'une ombre.</li><li>Attribuer une responsabilité.</li></ul></div>
+      </div>
+
+      <div class="conclusion">
+        <div class="kicker">Conclusion</div>
+        <p>La localisation reste la condition de l'efficacité. Le numérique aide à structurer ; il ne remplace ni le terrain ni la responsabilité.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><b>Version publique anonymisée</b> · aucune donnée client · images synthétiques</span>
+    <span>TN10 · UTC Génie Urbain × ARTXBAT · 2026</span>
+  </footer>
+</div>
+</body>
+</html>

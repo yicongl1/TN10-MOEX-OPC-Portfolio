@@ -94,6 +94,17 @@ flowchart LR
 
 ---
 
+## 公开交付物
+
+- **[脱敏版答辩 PPT — PPTX](deliverables/soutenance-publique/soutenance-publique.pptx)**：15 页，可编辑。
+- **[脱敏版答辩 PPT — PDF](deliverables/soutenance-publique/soutenance-publique.pdf)**：适合直接上传或打印。
+- **[脱敏版讲稿](deliverables/soutenance-publique/discours-public.md)**：6–7 分钟版本。
+- **[脱敏版海报 — PDF](deliverables/poster-public/poster-public.pdf)**：A3 竖版。
+
+[![脱敏版海报预览](deliverables/poster-public/poster-public.png)](deliverables/poster-public/poster-public.pdf)
+
+---
+
 ## 运行代码
 
 ```bash
@@ -127,6 +138,9 @@ python -m unittest discover -s tests -v
 ├─ docs/
 │  ├─ etude-de-cas.fr.md         # 法语详细案例
 │  └─ case-study.zh.md           # 中文详细案例
+├─ deliverables/
+│  ├─ soutenance-publique/       # 脱敏答辩 PPT、PDF、讲稿
+│  └─ poster-public/             # 脱敏 A3 海报
 ├─ src/
 │  └─ reserve_localization.py    # OpenCV 流水线 + 命令行入口
 ├─ examples/
