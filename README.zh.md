@@ -1,3 +1,5 @@
+![TN10 MOEX / OPC — 施工现场管理](assets/moex-opc-banner.svg)
+
 # TN10 — 工地整改项跟踪与自动定位辅助
 
 **UTC 城市工程（Génie Urbain）× ARTXBAT · 毕业实习 · 2025 年 9 月 – 2026 年 2 月**
