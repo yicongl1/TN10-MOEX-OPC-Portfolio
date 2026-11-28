@@ -61,6 +61,10 @@ flowchart LR
 4. **Expérimentation vision** : deux pipelines OpenCV pour tester la localisation automatique de zones candidates.
 5. **Recul critique** : identifier ce que l'automatisation peut réellement apporter — et ce qu'elle ne peut pas remplacer.
 
+### Workflow at a glance
+
+![MOEX OPC workflow](assets/moex-workflow-fr.svg)
+
 ---
 
 ## Le prototype OpenCV
