@@ -8,6 +8,17 @@
 
 > Comment rendre les réserves de chantier plus **actionnables** en phase OPR, sans perdre la **localisation** qui permet de les contrôler ?
 
+## Project snapshot
+
+| 3 operations | Levels 34–39 | 3-step validation | 2 OpenCV pipelines |
+|:---:|:---:|:---:|:---:|
+| New build, urban renovation, and high-rise refurbishment | Main case-study floors | Contractor → MOE → Client | Sprinkler trim and ceiling-plenum candidate localization |
+
+<sub>These figures describe the internship context and documented experiments; they do not imply sole responsibility for all operations or production-ready computer vision.</sub>
+
+---
+
+
 Ce dépôt présente la démarche terrain, l'expérimentation de vision par ordinateur et les compétences mobilisées pendant mon stage de fin d'études en **MOEX / OPC** (maîtrise d'œuvre d'exécution et ordonnancement, pilotage, coordination).
 
 Le projet portait sur la réhabilitation de plateaux de bureaux dans un **immeuble de grande hauteur à Paris La Défense** (niveaux 34 à 39). Le nom du projet, le client, les entreprises et les données de chantier ont été volontairement anonymisés dans la partie publique.
