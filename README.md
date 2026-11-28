@@ -1,3 +1,5 @@
+![TN10 MOEX / OPC — Construction Site Coordination](assets/moex-opc-banner.svg)
+
 # TN10 — Suivi des réserves et localisation assistée sur chantier
 
 **Stage de fin d'études · UTC Génie Urbain × ARTXBAT · Sept. 2025 – Fév. 2026**
