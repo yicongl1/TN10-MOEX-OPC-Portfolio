@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">TN10 MOEX OPC — Construction Site Coordination and Reserve Localization</title>
+<desc id="desc">Matrix-inspired emerald technical interface showing a structured construction reserve workflow.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#030907"/><stop offset="1" stop-color="#092719"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#16834a" stroke-opacity=".2"/></pattern>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e676" stop-opacity="0"/><stop offset=".5" stop-color="#00e676"/><stop offset="1" stop-color="#00e676" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="360" rx="18" fill="url(#bg)"/><rect width="1200" height="360" rx="18" fill="url(#grid)"/><rect x="1" y="1" width="1198" height="358" rx="17" fill="none" stroke="#168d4b"/>
+<g opacity=".35" stroke="#23d978" fill="none">
+ <path d="M720 0V360M790 0V360M860 0V360M930 0V360M1000 0V360M1070 0V360M1140 0V360"/>
+ <path d="M690 70H1170M690 130H1170M690 190H1170M690 250H1170M690 310H1170"/>
+ <path d="M735 70L790 130L860 130L930 190L1000 130L1070 190L1140 130" stroke-width="2"/>
+ <circle cx="790" cy="130" r="6" fill="#00e676"/><circle cx="930" cy="190" r="6" fill="#00e676"/><circle cx="1070" cy="190" r="6" fill="#00e676"/>
+</g>
+<g fill="#6deba0" font-family="monospace" font-size="12" opacity=".55"><text x="900" y="45">SITE / ZONE / LEVEL</text><text x="920" y="340">CONTROL LOOP // MOEX</text></g>
+<text x="68" y="76" fill="#6deba0" font-family="monospace" font-size="14" letter-spacing="4">UTC GÉNIE URBAIN × ARTXBAT / TN10</text>
+<text x="66" y="157" fill="#e4ffed" font-family="Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="2">MOEX / OPC</text>
+<rect x="70" y="180" width="510" height="2" fill="url(#glow)"/>
+<text x="72" y="222" fill="#a7edbf" font-family="monospace" font-size="19">CONSTRUCTION SITE COORDINATION</text>
+<text x="72" y="258" fill="#d1f4dc" font-family="Arial,sans-serif" font-size="16">Reserve tracking · Workflow deployment · OpenCV PoC</text>
+<text x="72" y="305" fill="#54dc8d" font-family="monospace" font-size="13">FIELD OPERATIONS  //  QUALITY CONTROL  //  DIGITAL ASSISTANCE</text>
+<rect x="70" y="337" width="1060" height="2" fill="url(#glow)" opacity=".7"/>
+</svg>
