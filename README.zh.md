@@ -61,6 +61,10 @@ flowchart LR
 4. **视觉实验**：用 OpenCV 做了两条“候选区域定位”流水线。
 5. **批判性复盘**：判断自动化真正能做什么，以及哪些环节必须保留人工判断。
 
+### 工作流程总览
+
+![MOEX OPC 工作流程](assets/moex-workflow-zh.svg)
+
 ---
 
 ## OpenCV 原型
