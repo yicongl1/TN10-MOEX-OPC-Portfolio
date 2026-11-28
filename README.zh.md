@@ -150,10 +150,10 @@ python -m unittest discover -s tests -v
 
 ```text
 .
-├─ README.md                     # 法语主页
+├─ README.md                     # 英文主页
 ├─ README.zh.md                  # 本页
 ├─ docs/
-│  ├─ etude-de-cas.fr.md         # 法语详细案例
+│  ├─ case-study.en.md           # 英文详细案例
 │  └─ case-study.zh.md           # 中文详细案例
 ├─ deliverables/
 │  ├─ soutenance-publique/       # 脱敏答辩 PPT、PDF、讲稿
