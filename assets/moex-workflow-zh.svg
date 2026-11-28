@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="t d">
+<title id="t">MOEX / OPC 工作流程</title><desc id="d">从现场信息到可验证的整改闭环</desc>
+<defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#146b3b" stroke-opacity=".18"/></pattern><linearGradient id="b" x2="1" y2="1"><stop stop-color="#030907"/><stop offset="1" stop-color="#092719"/></linearGradient></defs>
+<rect width="1200" height="390" rx="16" fill="url(#b)"/><rect width="1200" height="390" rx="16" fill="url(#g)"/><rect x="1" y="1" width="1198" height="388" rx="15" fill="none" stroke="#168b4b"/>
+<text x="46" y="52" fill="#6deba0" font-family="monospace" font-size="13" letter-spacing="3">MOEX / OPC 工作流程</text>
+<text x="46" y="82" fill="#dfffea" font-family="Arial,sans-serif" font-size="18">从现场信息到可验证的整改闭环</text>
+<g transform="translate(46,112)">
+  <rect width="246" height="156" rx="12" fill="#07170f" stroke="#168b4b"/>
+  <text x="18" y="30" fill="#00e676" font-family="monospace" font-size="13">01 / STAGE</text>
+  <text x="18" y="62" fill="#e3ffeb" font-family="Arial,sans-serif" font-size="18" font-weight="700">现场跟踪</text>
+  <path d="M18 77H228" stroke="#176c3c"/>
+  <text x="18" y="101" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">例会 · 巡查 · 照片</text>
+  <text x="18" y="125" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">人员 · 门禁 · 物流 · 进度</text>
+  </g><path d="M292 190h27m-7 -6l7 6 -7 6" fill="none" stroke="#00e676" stroke-width="2"/><g transform="translate(326,112)">
+  <rect width="246" height="156" rx="12" fill="#07170f" stroke="#168b4b"/>
+  <text x="18" y="30" fill="#00e676" font-family="monospace" font-size="13">02 / STAGE</text>
+  <text x="18" y="62" fill="#e3ffeb" font-family="Arial,sans-serif" font-size="18" font-weight="700">整改项结构化</text>
+  <path d="M18 77H228" stroke="#176c3c"/>
+  <text x="18" y="101" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">位置 · 专业分包 · 描述</text>
+  <text x="18" y="125" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">期限 · 状态 · 证据</text>
+  </g><path d="M572 190h27m-7 -6l7 6 -7 6" fill="none" stroke="#00e676" stroke-width="2"/><g transform="translate(606,112)">
+  <rect width="246" height="156" rx="12" fill="#07170f" stroke="#168b4b"/>
+  <text x="18" y="30" fill="#00e676" font-family="monospace" font-size="13">03 / STAGE</text>
+  <text x="18" y="62" fill="#e3ffeb" font-family="Arial,sans-serif" font-size="18" font-weight="700">跟踪工具部署</text>
+  <path d="M18 77H228" stroke="#176c3c"/>
+  <text x="18" y="101" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">用户与权限 · 分区图纸</text>
+  <text x="18" y="125" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">三级流程 · 企业培训</text>
+  </g><path d="M852 190h27m-7 -6l7 6 -7 6" fill="none" stroke="#00e676" stroke-width="2"/><g transform="translate(886,112)">
+  <rect width="246" height="156" rx="12" fill="#07170f" stroke="#168b4b"/>
+  <text x="18" y="30" fill="#00e676" font-family="monospace" font-size="13">04 / STAGE</text>
+  <text x="18" y="62" fill="#e3ffeb" font-family="Arial,sans-serif" font-size="18" font-weight="700">OpenCV 技术实验</text>
+  <path d="M18 77H228" stroke="#176c3c"/>
+  <text x="18" y="101" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">两条候选区域定位流水线</text>
+  <text x="18" y="125" fill="#a8eabd" font-family="Arial,sans-serif" font-size="13">实验性辅助 · 人工确认</text>
+  </g>
+<rect x="46" y="292" width="1108" height="48" rx="8" fill="#0b2416" stroke="#168b4b"/>
+<text x="64" y="321" fill="#7af0a8" font-family="Arial,sans-serif" font-size="14">闭环：施工单位整改 → MOE 复核 → 合格销项 / 不合格继续跟进</text>
+<text x="46" y="368" fill="#8ab99b" font-family="Arial,sans-serif" font-size="12">OpenCV 原型用于探索辅助定位，不替代工程判断或合同验收。</text>
+</svg>
